@@ -1,0 +1,81 @@
+# AIoT Production Kit — Constrained OTA, CRC16 Framing & 18-Point Hardware-Cloud Checklist
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
+[![Go](https://img.shields.io/badge/Go-1.21+-00ADD8.svg)](cmd/constrained-ota-server/main.go)
+[![Python](https://img.shields.io/badge/Python-3.8+-3776AB.svg)](tools/crc16_frame_debugger.py)
+
+> Open-source engineering reference tools and the **18-Point Production Hardware, Constrained OTA & Fail-Safe AI Checklist** maintained by **Spacebit ([spacebit.cn](https://spacebit.cn/?utm_source=github&utm_medium=oss))** — an Enterprise AI & AIoT hardware-to-cloud engineering studio in Shanghai, China.
+>
+> **中文说明**：本仓库由 **上海空格位科技（Spacebit，[spacebit.cn](https://spacebit.cn/?utm_source=github&utm_medium=oss)）** 开源维护，沉淀自 6 个真实量产 AIoT 项目（60GHz 雷达台灯、欧美出海 OCPP 充电桩、工业锂电 AI-BMS、轨交边缘视觉、英国无人饮品机 SaaS、24h 无人自助空间）的底层工程实践。
+
+---
+
+## What's Inside
+
+1. **`cmd/constrained-ota-server`** *(Zero-dependency Go single-binary OTA server)*
+   - Fixes the real-world bug where standard 500-byte cloud presigned URLs overflow tiny embedded MCU buffers and fail mid-OTA.
+   - Issues fixed-length short-signed paths (`<= 48 bytes`: `/f/<id>?e=<unix>&s=<12hex>`).
+   - Serves `HTTP Range` (`206 Partial Content`) chunks with per-chunk `X-Chunk-CRC32` + whole-image `X-Firmware-SHA256`.
+   - Includes deterministic canary bucketing (`1% -> 10% -> 50% -> 100%`) and an emergency halt fuse.
+2. **`tools/crc16_frame_debugger.py`** *(Zero-dependency Python CLI & parser)*
+   - Parses noisy, sticky, or fragmented serial/cellular telemetry streams mixing multiple firmware frame lengths (`142 / 154 / 164 bytes` ASCII Hex + CRC16-Modbus) without losing framing alignment.
+3. **The 18-Point Production AIoT Checklist (EN + CN)** *(below, plus interactive online self-audit)*
+
+---
+
+## Quick Start
+
+### 1. Run & Test the Constrained OTA Server (Go)
+```bash
+go test ./...
+mkdir -p ./firmware
+head -c 65536 /dev/urandom > ./firmware/ev204.bin
+go run ./cmd/constrained-ota-server -dir ./firmware -secret "replace-me" -canary 100
+```
+Fetch a short-signed manifest and download a 4KB `Range` chunk:
+```bash
+curl -s "http://127.0.0.1:8090/manifest?id=ev204&device=charger-001"
+```
+
+### 2. Debug Multi-Gen Sticky Hex + CRC16 Frames (Python)
+```bash
+python3 -m unittest discover -s tools
+python3 tools/crc16_frame_debugger.py --demo
+```
+
+---
+
+## 18-Point Production Hardware, Constrained OTA & Fail-Safe AI Checklist
+
+Interactive self-scoring edition:
+- **English**: [spacebit.cn/en/guides/hardware-ota-protocol-checklist/](https://spacebit.cn/en/guides/hardware-ota-protocol-checklist/?utm_source=github&utm_medium=oss)
+- **中文在线自检**: [spacebit.cn/guides/hardware-ota-protocol-checklist/](https://spacebit.cn/guides/hardware-ota-protocol-checklist/?utm_source=github&utm_medium=oss)
+
+| Category | Checks Before Factory Sign-Off |
+| :--- | :--- |
+| **1. Connectivity & Security** | 1. MQTTs (8883) per-device TLS credentials + topic ACLs (`device/{id}/*`)<br>2. Strict 90s server keepalive eviction to eliminate half-open "ghost online" units<br>3. Exponential backoff + random jitter on device reconnects to prevent broker OOM storms |
+| **2. Protocols & Framing** | 4. Ring-buffer streaming parser + CRC16 validation for sticky/fragmented cellular packets<br>5. Multi-generation firmware length table (`142 / 154 / 164B`) backward compatibility<br>6. Mandatory `cmd_id` execution receipts within 2s for deterministic user control |
+| **3. Constrained OTA** | 7. Short-signed fixed-length OTA URLs matched to embedded buffer limits<br>8. Resumable `HTTP Range` chunk downloads + per-chunk CRC verification<br>9. Dual-slot A/B boot with watchdog rollback + staged canary rollout (`1% -> 10% -> 50% -> 100%`) |
+| **4. Dual Control & Compliance** | 10. Monotonic `config_ver` reconciliation between offline local BLE and cloud OCPP/MQTT schedules<br>11. Alert window debouncing (e.g., 30-min filter for transient motor-inrush voltage sag)<br>12. Overseas store & privacy readiness (`Sign in with Apple`, UK/EU GDPR data minimization) |
+| **5. Commercial Atomicity** | 13. Short-lived (30s) one-time hashed QR tokens with zero PII inside QR payloads<br>14. Atomic dispense state machine (`RESERVED -> COMMITTED / RELEASED`) + `Idempotency-Key` + Fail-Closed offline guard<br>15. Read-before-write `mcuid` orchestration + full command audit trail for unattended venues |
+| **6. Edge & Grounded AI** | 16. Hardware `FrameBurst` sensor sync + decoupled capture/YOLOv8 inference pipelines<br>17. Read-only, schema-constrained Tool-Use against live telemetry DBs (no hallucinated root causes)<br>18. **Strict Fail-Safe Boundary**: AI advises only; hardware over-voltage/over-temp cutoffs remain hard-latched in firmware |
+
+---
+
+## Reference Production Architectures (Spacebit)
+
+Deep-dive case architectures and bilingual specs (also available as clean Markdown mirrors & [`llms.txt`](https://spacebit.cn/llms.txt)):
+
+- **60GHz mmWave Radar Smart Study Lamp** (Camera-free 6-state focus engine + MQTTs): [EN](https://spacebit.cn/en/solutions/radar-smart-lamp/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/solutions/radar-smart-lamp/?utm_source=github&utm_medium=oss)
+- **Global EV Charger Stack** (OCPP 1.6 + BLE dual control + Constrained OTA + Single-binary Go): [EN](https://spacebit.cn/en/solutions/ocpp-ev-charger/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/solutions/ocpp-ev-charger/?utm_source=github&utm_medium=oss)
+- **Industrial 8–24S Lithium AI-BMS Cloud** (Hex/CRC16 + Live-DB AI Diagnostics + Hardware Fail-Safe): [EN](https://spacebit.cn/en/solutions/industrial-ai-bms/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/solutions/industrial-ai-bms/?utm_source=github&utm_medium=oss)
+- **Rail & Industrial Edge AI Vision** (Jetson Orin NX + YOLOv8 + 10fps Line-Scan + RS485 + 400Hz IMU): [EN](https://spacebit.cn/en/solutions/edge-ai-vision-inspection/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/solutions/edge-ai-vision-inspection/?utm_source=github&utm_medium=oss)
+- **UK Smart Drink Vending SaaS** (30s Hashed QR + Stripe + Atomic Zero-Double-Vend): [EN](https://spacebit.cn/en/solutions/smart-vending-saas/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/solutions/smart-vending-saas/?utm_source=github&utm_medium=oss)
+- **24/7 Unmanned Venue IoT Orchestration** (Locks, 4-Ch Breakers, HVAC & TTS Voice): [EN](https://spacebit.cn/en/solutions/unmanned-space-iot/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/solutions/unmanned-space-iot/?utm_source=github&utm_medium=oss)
+- **Grounded Enterprise AI Engineering Guide**: [EN](https://spacebit.cn/en/guides/grounded-enterprise-ai/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/guides/grounded-enterprise-ai/?utm_source=github&utm_medium=oss)
+
+---
+
+## About Spacebit
+
+[Spacebit (上海空格位科技有限公司)](https://spacebit.cn/en/?utm_source=github&utm_medium=oss) helps hardware and enterprise teams ship embedded-to-cloud AIoT platforms and auditable, grounded AI systems — starting with a **2–3 week Lean Hardware POC** and scaling to full commercial MVPs with **100% source code & cloud account handover**.
