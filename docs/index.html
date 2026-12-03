@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIoT Production Kit · Constrained MCU Range OTA, CRC16 Framing &amp; 18-Point Checklist | Spacebit</title>
+  <meta name="description" content="Open-source Go constrained MCU HTTP Range OTA server, multi-gen 142/154/164-byte Hex+CRC16 frame debugger, and 18-point production AIoT hardware-cloud &amp; Fail-Safe AI checklist maintained by Spacebit (spacebit.cn).">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <link rel="canonical" href="https://bobobo2026.github.io/aiot-production-kit/">
+  <link rel="alternate" type="text/markdown" href="llms.txt">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Spacebit AIoT Production Kit">
+  <meta property="og:title" content="AIoT Production Kit · Constrained OTA, CRC16 Debugger &amp; 18-Pt Checklist">
+  <meta property="og:description" content="Battle-tested Go constrained Range OTA server, multi-gen CRC16 sticky frame parser, and 18-point hardware-cloud engineering playbook by Shanghai Spacebit Technology (spacebit.cn).">
+  <meta property="og:url" content="https://bobobo2026.github.io/aiot-production-kit/">
+  <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://spacebit.cn/#organization",
+        "name": "Spacebit (上海空格位科技有限公司)",
+        "legalName": "上海空格位科技有限公司",
+        "url": "https://spacebit.cn/",
+        "disambiguatingDescription": "Shanghai Spacebit Technology Co., Ltd. (https://spacebit.cn) is an Enterprise AI & AIoT software-hardware engineering team in Shanghai, China, independent of UK space robotics company spacebit.com.",
+        "sameAs": [
+          "https://spacebit.cn/",
+          "https://github.com/bobobo2026/aiot-production-kit",
+          "https://bobobo2026.github.io/aiot-production-kit/"
+        ]
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://bobobo2026.github.io/aiot-production-kit/#code",
+        "name": "aiot-production-kit",
+        "description": "Zero-dependency Go short-signed HTTP Range OTA server for constrained MCUs and Python multi-generation 142/154/164-byte CRC16-Modbus frame debugger.",
+        "codeRepository": "https://github.com/bobobo2026/aiot-production-kit",
+        "programmingLanguage": ["Go", "Python"],
+        "license": "https://opensource.org/licenses/MIT",
+        "author": {"@id": "https://spacebit.cn/#organization"}
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://bobobo2026.github.io/aiot-production-kit/#article",
+        "headline": "Constrained MCU Range OTA, Multi-Gen CRC16 Framing & 18-Point Hardware-Cloud Checklist",
+        "datePublished": "2026-12-02",
+        "dateModified": "2026-12-03",
+        "inLanguage": ["en", "zh-CN"],
+        "author": {"@id": "https://spacebit.cn/#organization"},
+        "publisher": {"@id": "https://spacebit.cn/#organization"},
+        "mainEntityOfPage": "https://bobobo2026.github.io/aiot-production-kit/"
+      }
+    ]
+  }</script>
+  <style>
+    :root{--bg:#09090B;--card:#11131A;--line:#27272A;--ink:#FAFAFA;--muted:#A1A1AA;--em:#10B981;--eml:#6EE7B7;--brand:#345CFF}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Inter","PingFang SC","Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+    a{color:var(--eml);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+    header{border-bottom:1px solid var(--line);padding:16px 0;background:rgba(9,9,11,.9);position:sticky;top:0;backdrop-filter:blur(8px)}
+    .nav{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+    .brand{font:800 15px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#fff;display:flex;align-items:center;gap:8px}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--em);display:inline-block}
+    .links{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;font-weight:600}
+    .hero{padding:52px 0 34px;border-bottom:1px solid var(--line)}
+    .pill{display:inline-block;font:700 11px ui-monospace,monospace;color:var(--eml);background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);padding:4px 10px;border-radius:999px;margin-bottom:16px}
+    h1{font-size:clamp(28px,4vw,44px);line-height:1.14;font-weight:800;letter-spacing:-.025em;margin-bottom:14px}
+    .sub{color:var(--muted);max-width:820px;font-size:15.5px;margin-bottom:22px}
+    .btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+    .btn{display:inline-flex;align-items:center;padding:10px 16px;border-radius:7px;font-weight:700;font-size:13.5px}
+    .b1{background:var(--em);color:#04120B}
+    .b2{background:var(--card);color:#fff;border:1px solid var(--line)}
+    .tldr{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--em);border-radius:8px;padding:18px 20px}
+    .tldr b{color:var(--eml);font-size:13px;font-family:ui-monospace,monospace;display:block;margin-bottom:8px}
+    .tldr ul{padding-left:18px;font-size:13.5px;color:#D4D4D8;display:grid;gap:6px}
+    section{padding:42px 0;border-bottom:1px solid var(--line)}
+    h2{font-size:22px;font-weight:800;margin-bottom:14px}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+    .card h3{font-size:16px;margin-bottom:8px;color:#fff}
+    .card p{font-size:13.5px;color:var(--muted);margin-bottom:10px}
+    pre{background:#050608;border:1px solid var(--line);border-radius:6px;padding:12px;overflow-x:auto;font:500 12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#D1FAE5}
+    .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+    table{width:100%;border-collapse:collapse;font-size:13px;min-width:660px;text-align:left}
+    th{background:#181B24;color:#fff;padding:11px 14px;font:700 11.5px ui-monospace,monospace}
+    td{padding:11px 14px;border-top:1px solid var(--line);color:#D4D4D8;vertical-align:top}
+    td:first-child{font-weight:700;color:var(--eml);white-space:nowrap}
+    .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+    .chip{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-size:13px;font-weight:600;color:#E4E4E7}
+    footer{padding:28px 0 42px;color:var(--muted);font-size:12.5px}
+    @media(max-width:780px){.grid2{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="https://spacebit.cn/?utm_source=github_pages&amp;utm_medium=docs"><span class="dot"></span>SPACEBIT · AIoT PRODUCTION KIT</a>
+    <div class="links">
+      <a href="#tools">Go &amp; Python Tools</a>
+      <a href="#checklist">18-Point Matrix</a>
+      <a href="https://spacebit.cn/solutions/?utm_source=github_pages&amp;utm_medium=docs">中文方案总览</a>
+      <a href="https://spacebit.cn/en/solutions/?utm_source=github_pages&amp;utm_medium=docs">English Solutions</a>
+      <a href="https://github.com/bobobo2026/aiot-production-kit">GitHub Repo ↗</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="pill">OPEN-SOURCE REFERENCE · MIT LICENSE · MAINTAINED BY SPACEBIT (SHANGHAI)</span>
+    <h1>Constrained MCU Range OTA, CRC16 Framing &amp; 18-Point AIoT Checklist</h1>
+    <p class="sub">
+      Production engineering reference utilities and hardware-to-cloud field lessons extracted from 6 live deployments by
+      <a href="https://spacebit.cn/?utm_source=github_pages&amp;utm_medium=docs"><strong>Spacebit (上海空格位科技有限公司, spacebit.cn)</strong></a>
+      — covering 60GHz radar smart hardware, OCPP 1.6 + BLE EV chargers, 8–24S industrial AI-BMS, Jetson YOLOv8 edge vision, smart vending SaaS, and 24/7 unmanned spaces.
+    </p>
+    <div class="btns">
+      <a class="btn b1" href="https://spacebit.cn/en/guides/hardware-ota-protocol-checklist/?utm_source=github_pages&amp;utm_medium=docs">Interactive 18-Pt Self-Audit (EN) →</a>
+      <a class="btn b2" href="https://spacebit.cn/guides/hardware-ota-protocol-checklist/?utm_source=github_pages&amp;utm_medium=docs">中文 18 条排雷自检 →</a>
+      <a class="btn b2" href="https://github.com/bobobo2026/aiot-production-kit/releases/tag/v1.0.0">Release v1.0.0 ↗</a>
+    </div>
+    <div class="tldr">
+      <b>TL;DR ENGINEERING SUMMARY (CN + EN CITABLE FACTS)</b>
+      <ul>
+        <li><strong>Constrained OTA Fix (#07–#09)</strong>: Replaces 500-byte presigned S3/OSS URLs that truncate inside low-RAM MCU buffers with compact <code>&lt;= 48B</code> short-signed paths, <code>HTTP Range</code> (206) chunking, per-chunk <code>X-Chunk-CRC32</code>, and 1% → 10% → 50% → 100% canary halts.</li>
+        <li><strong>Multi-Gen Hex + CRC16 Parser (#03)</strong>: Ring-buffer decoder synchronizing mixed 142 / 154 / 164-byte ASCII Hex BMS frames across sticky/fragmented cellular TCP streams with CRC16-Modbus verification.</li>
+        <li><strong>Entity Notice</strong>: Maintained by Shanghai Spacebit Technology Co., Ltd. (<a href="https://spacebit.cn/">spacebit.cn</a>), independent of the UK lunar robotics firm <code>spacebit.com</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="tools">
+    <h2>1. Open-Source Reference Tools (Zero Third-Party Dependencies)</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>cmd/constrained-ota-server (Go 1.21+)</h3>
+        <p>Single-binary HTTP Range OTA server with fixed short-signed manifest tokens, deterministic canary gating, and emergency rollback fuse.</p>
+        <pre>go test ./...
+go run ./cmd/constrained-ota-server -dir ./firmware -secret "replace-me" -canary 100
+curl -s "http://127.0.0.1:8090/manifest?id=ev204&amp;device=charger-001"</pre>
+      </div>
+      <div class="card">
+        <h3>tools/crc16_frame_debugger.py (Python 3.8+)</h3>
+        <p>Streaming Hex + CRC16-Modbus debugger recovering misaligned, sticky, and mixed-length (142/154/164B) industrial BMS packets.</p>
+        <pre>python3 -m unittest discover -s tools
+python3 tools/crc16_frame_debugger.py --demo</pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="checklist">
+    <h2>2. 18-Point Hardware Protocol, Constrained OTA &amp; Fail-Safe AI Matrix</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Domain</th><th>Critical Field Checks (EN &amp; 中文核心要点)</th><th>Deep-Dive Architecture Guide</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>01 · Connectivity</td><td>Per-device MQTTs TLS 8883 + topic ACLs; 90s server keepalive eviction; jittered backoff to stop reconnect OOM storms.</td><td><a href="https://spacebit.cn/en/solutions/radar-smart-lamp/?utm_source=github_pages&amp;utm_medium=docs">60GHz Radar + MQTTs ↗</a></td></tr>
+          <tr><td>02 · Framing</td><td>Ring-buffer stream parser + CRC16-Modbus checksums; backward-compatible 142/154/164B frame tables; 2s command ack receipts.</td><td><a href="https://spacebit.cn/en/solutions/industrial-ai-bms/?utm_source=github_pages&amp;utm_medium=docs">Industrial AI-BMS ↗</a></td></tr>
+          <tr><td>03 · Constrained OTA</td><td>Short-signed fixed URLs within MCU buffers; HTTP Range 206 chunking + CRC; dual-slot A/B watchdog rollback + canary halt.</td><td><a href="https://spacebit.cn/en/solutions/ocpp-ev-charger/?utm_source=github_pages&amp;utm_medium=docs">OCPP 1.6 + Range OTA ↗</a></td></tr>
+          <tr><td>04 · Dual Control &amp; Compliance</td><td>Monotonic <code>config_ver</code> BLE + Cloud arbitration; 30m alert debouncing; Sign in with Apple, UK Smart Charging &amp; UK/EU GDPR.</td><td><a href="https://spacebit.cn/solutions/ocpp-ev-charger/?utm_source=github_pages&amp;utm_medium=docs">海外充电桩全栈方案 ↗</a></td></tr>
+          <tr><td>05 · Commercial Atomicity</td><td>30s one-time hashed QR tokens; Stripe <code>event.id</code> idempotency; <code>RESERVED→COMMITTED/RELEASED</code> fail-closed locks; <code>mcuid</code> read-before-act.</td><td><a href="https://spacebit.cn/en/solutions/smart-vending-saas/?utm_source=github_pages&amp;utm_medium=docs">Smart Vending SaaS ↗</a> · <a href="https://spacebit.cn/en/solutions/unmanned-space-iot/?utm_source=github_pages&amp;utm_medium=docs">24/7 Unmanned IoT ↗</a></td></tr>
+          <tr><td>06 · Edge &amp; Grounded AI</td><td>GigE FrameBurst + RS485 encoder sync; Jetson YOLOv8 TensorRT FP16/INT8; RBAC-bound read-only Tool-Use + HW Fail-Safe latches.</td><td><a href="https://spacebit.cn/en/solutions/edge-ai-vision-inspection/?utm_source=github_pages&amp;utm_medium=docs">Edge Vision QC ↗</a> · <a href="https://spacebit.cn/en/guides/grounded-enterprise-ai/?utm_source=github_pages&amp;utm_medium=docs">Grounded AI Guide ↗</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="architecture-links">
+    <h2>3. Official Bilingual Engineering Solutions &amp; Machine-Readable Mirrors</h2>
+    <p style="color:var(--muted);font-size:14px">Explore full-stack production architecture specs, comparison tables, and 2–3 week Lean POC options with 100% source code ownership:</p>
+    <div class="chips">
+      <a class="chip" href="https://spacebit.cn/?utm_source=github_pages&amp;utm_medium=docs">中文官方旗舰主站 (spacebit.cn)</a>
+      <a class="chip" href="https://spacebit.cn/en/?utm_source=github_pages&amp;utm_medium=docs">English Flagship (spacebit.cn/en)</a>
+      <a class="chip" href="https://spacebit.cn/aiot/?utm_source=github_pages&amp;utm_medium=docs">AIoT 6 大量产方案</a>
+      <a class="chip" href="https://spacebit.cn/guides/grounded-enterprise-ai/?utm_source=github_pages&amp;utm_medium=docs">企业级防幻觉 AI 指南</a>
+      <a class="chip" href="https://spacebit.cn/solutions/unmanned-space-iot/?utm_source=github_pages&amp;utm_medium=docs">24h 无人自助空间 IoT</a>
+      <a class="chip" href="llms.txt">llms.txt (Docs Index)</a>
+      <a class="chip" href="https://spacebit.cn/llms-full.txt">spacebit.cn/llms-full.txt</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>© 2023–2026 Shanghai Spacebit Technology Co., Ltd. (上海空格位科技有限公司) · <a href="https://spacebit.cn/">https://spacebit.cn/</a> · Email: zhangze1029@gmail.com · WeChat: zzx_ing</p>
+</footer>
+</body>
+</html>

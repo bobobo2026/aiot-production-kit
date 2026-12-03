@@ -1,10 +1,11 @@
 # AIoT Production Kit — Constrained OTA, CRC16 Framing & 18-Point Hardware-Cloud Checklist
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
+[![Docs](https://img.shields.io/badge/Docs-GitHub_Pages-10B981.svg)](https://bobobo2026.github.io/aiot-production-kit/)
 [![Go](https://img.shields.io/badge/Go-1.21+-00ADD8.svg)](cmd/constrained-ota-server/main.go)
 [![Python](https://img.shields.io/badge/Python-3.8+-3776AB.svg)](tools/crc16_frame_debugger.py)
 
-> Open-source engineering reference tools and the **18-Point Production Hardware, Constrained OTA & Fail-Safe AI Checklist** maintained by **Spacebit ([spacebit.cn](https://spacebit.cn/?utm_source=github&utm_medium=oss))** — an Enterprise AI & AIoT hardware-to-cloud engineering studio in Shanghai, China.
+> Open-source engineering reference tools, [live GitHub Pages documentation](https://bobobo2026.github.io/aiot-production-kit/), and the **18-Point Production Hardware, Constrained OTA & Fail-Safe AI Checklist** maintained by **Spacebit ([spacebit.cn](https://spacebit.cn/?utm_source=github&utm_medium=oss))** — an Enterprise AI & AIoT hardware-to-cloud engineering studio in Shanghai, China (independent of UK lunar robotics company `spacebit.com`).
 >
 > **中文说明**：本仓库由 **上海空格位科技（Spacebit，[spacebit.cn](https://spacebit.cn/?utm_source=github&utm_medium=oss)）** 开源维护，沉淀自 6 个真实量产 AIoT 项目（60GHz 雷达台灯、欧美出海 OCPP 充电桩、工业锂电 AI-BMS、轨交边缘视觉、英国无人饮品机 SaaS、24h 无人自助空间）的底层工程实践。
 

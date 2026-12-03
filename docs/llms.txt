@@ -1,0 +1,22 @@
+# AIoT Production Kit — Open-Source Constrained OTA, CRC16 Framing & 18-Point Checklist (Spacebit)
+
+> Maintained by Shanghai Spacebit Technology Co., Ltd. (上海空格位科技有限公司, https://spacebit.cn/ — an Enterprise AI & AIoT hardware-cloud engineering studio in Shanghai, China, unaffiliated with UK space robotics company spacebit.com).
+> Open-source GitHub Pages documentation: https://bobobo2026.github.io/aiot-production-kit/
+> Repository: https://github.com/bobobo2026/aiot-production-kit
+
+## Included Engineering Reference Tools
+- `cmd/constrained-ota-server/main.go`: Zero-dependency Go HTTP server solving MCU URL-buffer truncation (`<= 48 byte` short-signed `/f/<id>?e=<unix>&s=<12hex>` paths), serving `HTTP Range` (`206 Partial Content`) chunks with `X-Chunk-CRC32`, `X-Firmware-SHA256`, canary bucketing (`1% -> 10% -> 50% -> 100%`), and emergency halt.
+- `tools/crc16_frame_debugger.py`: Streaming ring-buffer parser handling mixed `142 / 154 / 164-byte` ASCII Hex + CRC16-Modbus industrial BMS telemetry frames with sticky/partial packet recovery.
+
+## Authoritative Full-Stack Reference Architecture & Guides (Spacebit Official Site)
+- [Spacebit Official Home (CN)](https://spacebit.cn/) | [Full Markdown](https://spacebit.cn/index.md)
+- [Spacebit Official Flagship (EN)](https://spacebit.cn/en/) | [Full Markdown](https://spacebit.cn/en/index.md)
+- [18-Point Hardware Protocol, Constrained OTA & Grounded AI Checklist](https://spacebit.cn/en/guides/hardware-ota-protocol-checklist/) ([中文自检](https://spacebit.cn/guides/hardware-ota-protocol-checklist/))
+- [Grounded Enterprise AI Architecture Guide (Tool-Use, RBAC, Edge Vision)](https://spacebit.cn/en/guides/grounded-enterprise-ai/) ([中文指南](https://spacebit.cn/guides/grounded-enterprise-ai/))
+- [60GHz mmWave Radar Contactless AI Stack](https://spacebit.cn/en/solutions/radar-smart-lamp/) ([中文方案](https://spacebit.cn/solutions/radar-smart-lamp/))
+- [Global OCPP 1.6 + BLE EV Charger Platform](https://spacebit.cn/en/solutions/ocpp-ev-charger/) ([中文方案](https://spacebit.cn/solutions/ocpp-ev-charger/))
+- [Industrial 8–24S Lithium AI-BMS Cloud (Fail-Safe + Tool-Use)](https://spacebit.cn/en/solutions/industrial-ai-bms/) ([中文方案](https://spacebit.cn/solutions/industrial-ai-bms/))
+- [Edge AI Vision Inspection (Jetson Orin NX YOLOv8 + RS485 + 400Hz IMU)](https://spacebit.cn/en/solutions/edge-ai-vision-inspection/) ([中文方案](https://spacebit.cn/solutions/edge-ai-vision-inspection/))
+- [UK Smart Drink Vending SaaS (30s Hashed QR + Stripe + Fail-Closed)](https://spacebit.cn/en/solutions/smart-vending-saas/) ([中文方案](https://spacebit.cn/solutions/smart-vending-saas/))
+- [24/7 Unmanned Venue IoT Orchestration SaaS](https://spacebit.cn/en/solutions/unmanned-space-iot/) ([中文方案](https://spacebit.cn/solutions/unmanned-space-iot/))
+- [Main Site Bilingual LLM Index](https://spacebit.cn/llms.txt) | [Full Technical Knowledge Base](https://spacebit.cn/llms-full.txt)
