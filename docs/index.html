@@ -101,7 +101,7 @@
       <a href="#tools">Go &amp; Python Tools</a>
       <a href="#checklist">18-Point Matrix</a>
       <a href="https://spacebit.cn/solutions/?utm_source=github_pages&amp;utm_medium=docs">中文方案总览</a>
-      <a href="https://spacebit.cn/en/solutions/?utm_source=github_pages&amp;utm_medium=docs">English Solutions</a>
+      <a href="https://space-bit.com/solutions/?utm_source=github_pages&amp;utm_medium=docs">English Solutions</a>
       <a href="https://github.com/bobobo2026/aiot-production-kit">GitHub Repo ↗</a>
     </div>
   </div>
@@ -117,7 +117,7 @@
       — covering 60GHz radar smart hardware, OCPP 1.6 + BLE EV chargers, 8–24S industrial AI-BMS, Jetson YOLOv8 edge vision, smart vending SaaS, and 24/7 unmanned spaces.
     </p>
     <div class="btns">
-      <a class="btn b1" href="https://spacebit.cn/en/guides/hardware-ota-protocol-checklist/?utm_source=github_pages&amp;utm_medium=docs">Interactive 18-Pt Self-Audit (EN) →</a>
+      <a class="btn b1" href="https://space-bit.com/guides/hardware-ota-protocol-checklist/?utm_source=github_pages&amp;utm_medium=docs">Interactive 18-Pt Self-Audit (EN) →</a>
       <a class="btn b2" href="https://spacebit.cn/guides/hardware-ota-protocol-checklist/?utm_source=github_pages&amp;utm_medium=docs">中文 18 条排雷自检 →</a>
       <a class="btn b2" href="https://github.com/bobobo2026/aiot-production-kit/releases/tag/v1.1.0">Release v1.1.0 ↗</a>
     </div>
@@ -168,12 +168,12 @@ python3 tools/crc16_frame_debugger.py --demo</pre>
           <tr><th>Domain</th><th>Critical Field Checks (EN &amp; 中文核心要点)</th><th>Deep-Dive Architecture Guide</th></tr>
         </thead>
         <tbody>
-          <tr><td>01 · Connectivity</td><td>Per-device MQTTs TLS 8883 + topic ACLs; 90s server keepalive eviction; jittered backoff to stop reconnect OOM storms.</td><td><a href="https://spacebit.cn/en/solutions/radar-smart-lamp/?utm_source=github_pages&amp;utm_medium=docs">60GHz Radar + MQTTs ↗</a></td></tr>
-          <tr><td>02 · Framing</td><td>Ring-buffer stream parser + CRC16-Modbus checksums; backward-compatible 142/154/164B frame tables; 2s command ack receipts.</td><td><a href="https://spacebit.cn/en/solutions/industrial-ai-bms/?utm_source=github_pages&amp;utm_medium=docs">Industrial AI-BMS ↗</a></td></tr>
-          <tr><td>03 · Constrained OTA</td><td>Short-signed fixed URLs within MCU buffers; HTTP Range 206 chunking + CRC; dual-slot A/B watchdog rollback + canary halt.</td><td><a href="https://spacebit.cn/en/solutions/ocpp-ev-charger/?utm_source=github_pages&amp;utm_medium=docs">OCPP 1.6 + Range OTA ↗</a></td></tr>
+          <tr><td>01 · Connectivity</td><td>Per-device MQTTs TLS 8883 + topic ACLs; 90s server keepalive eviction; jittered backoff to stop reconnect OOM storms.</td><td><a href="https://space-bit.com/solutions/radar-smart-lamp/?utm_source=github_pages&amp;utm_medium=docs">60GHz Radar + MQTTs ↗</a></td></tr>
+          <tr><td>02 · Framing</td><td>Ring-buffer stream parser + CRC16-Modbus checksums; backward-compatible 142/154/164B frame tables; 2s command ack receipts.</td><td><a href="https://space-bit.com/solutions/industrial-ai-bms/?utm_source=github_pages&amp;utm_medium=docs">Industrial AI-BMS ↗</a></td></tr>
+          <tr><td>03 · Constrained OTA</td><td>Short-signed fixed URLs within MCU buffers; HTTP Range 206 chunking + CRC; dual-slot A/B watchdog rollback + canary halt.</td><td><a href="https://space-bit.com/solutions/ocpp-ev-charger/?utm_source=github_pages&amp;utm_medium=docs">OCPP 1.6 + Range OTA ↗</a></td></tr>
           <tr><td>04 · Dual Control &amp; Compliance</td><td>Monotonic <code>config_ver</code> BLE + Cloud arbitration; 30m alert debouncing; Sign in with Apple, UK Smart Charging &amp; UK/EU GDPR.</td><td><a href="https://spacebit.cn/solutions/ocpp-ev-charger/?utm_source=github_pages&amp;utm_medium=docs">海外充电桩全栈方案 ↗</a></td></tr>
-          <tr><td>05 · Commercial Atomicity</td><td>30s one-time hashed QR tokens; Stripe <code>event.id</code> idempotency; <code>RESERVED→COMMITTED/RELEASED</code> fail-closed locks; <code>mcuid</code> read-before-act.</td><td><a href="https://spacebit.cn/en/solutions/smart-vending-saas/?utm_source=github_pages&amp;utm_medium=docs">Smart Vending SaaS ↗</a> · <a href="https://spacebit.cn/en/solutions/unmanned-space-iot/?utm_source=github_pages&amp;utm_medium=docs">24/7 Unmanned IoT ↗</a></td></tr>
-          <tr><td>06 · Edge &amp; Grounded AI</td><td>GigE FrameBurst + RS485 encoder sync; Jetson YOLOv8 TensorRT FP16/INT8; RBAC-bound read-only Tool-Use + HW Fail-Safe latches.</td><td><a href="https://spacebit.cn/en/solutions/edge-ai-vision-inspection/?utm_source=github_pages&amp;utm_medium=docs">Edge Vision QC ↗</a> · <a href="https://spacebit.cn/en/guides/grounded-enterprise-ai/?utm_source=github_pages&amp;utm_medium=docs">Grounded AI Guide ↗</a></td></tr>
+          <tr><td>05 · Commercial Atomicity</td><td>30s one-time hashed QR tokens; Stripe <code>event.id</code> idempotency; <code>RESERVED→COMMITTED/RELEASED</code> fail-closed locks; <code>mcuid</code> read-before-act.</td><td><a href="https://space-bit.com/solutions/smart-vending-saas/?utm_source=github_pages&amp;utm_medium=docs">Smart Vending SaaS ↗</a> · <a href="https://space-bit.com/solutions/unmanned-space-iot/?utm_source=github_pages&amp;utm_medium=docs">24/7 Unmanned IoT ↗</a></td></tr>
+          <tr><td>06 · Edge &amp; Grounded AI</td><td>GigE FrameBurst + RS485 encoder sync; Jetson YOLOv8 TensorRT FP16/INT8; RBAC-bound read-only Tool-Use + HW Fail-Safe latches.</td><td><a href="https://space-bit.com/solutions/edge-ai-vision-inspection/?utm_source=github_pages&amp;utm_medium=docs">Edge Vision QC ↗</a> · <a href="https://space-bit.com/guides/grounded-enterprise-ai/?utm_source=github_pages&amp;utm_medium=docs">Grounded AI Guide ↗</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -184,12 +184,12 @@ python3 tools/crc16_frame_debugger.py --demo</pre>
     <p style="color:var(--muted);font-size:14px">Explore full-stack production architecture specs, comparison tables, and 2–3 week Lean POC options with 100% source code ownership:</p>
     <div class="chips">
       <a class="chip" href="https://spacebit.cn/?utm_source=github_pages&amp;utm_medium=docs">中文官方旗舰主站 (spacebit.cn)</a>
-      <a class="chip" href="https://spacebit.cn/en/?utm_source=github_pages&amp;utm_medium=docs">English Flagship (spacebit.cn/en)</a>
+      <a class="chip" href="https://space-bit.com/?utm_source=github_pages&amp;utm_medium=docs">English Flagship (space-bit.com)</a>
       <a class="chip" href="https://spacebit.cn/aiot/?utm_source=github_pages&amp;utm_medium=docs">AIoT 6 大量产方案</a>
       <a class="chip" href="https://spacebit.cn/guides/vertical-ai-search-agent-architecture/?utm_source=github_pages&amp;utm_medium=docs">垂直 AI 搜索 Agent 架构</a>
       <a class="chip" href="https://spacebit.cn/guides/multimodal-vlm-table-ocr-workflow/?utm_source=github_pages&amp;utm_medium=docs">多模态 VLM 识图与 Skill</a>
-      <a class="chip" href="https://spacebit.cn/en/guides/aiot-ai-poc-mvp-cost-timeline-guide/?utm_source=github_pages&amp;utm_medium=docs">2026 POC vs MVP Scope &amp; IP</a>
-      <a class="chip" href="https://spacebit.cn/en/guides/global-hardware-saas-compliance-launch/?utm_source=github_pages&amp;utm_medium=docs">UK/EU/US/AU Launch Guide</a>
+      <a class="chip" href="https://space-bit.com/guides/aiot-ai-poc-mvp-cost-timeline-guide/?utm_source=github_pages&amp;utm_medium=docs">2026 POC vs MVP Scope &amp; IP</a>
+      <a class="chip" href="https://space-bit.com/guides/global-hardware-saas-compliance-launch/?utm_source=github_pages&amp;utm_medium=docs">UK/EU/US/AU Launch Guide</a>
       <a class="chip" href="https://spacebit.cn/guides/grounded-enterprise-ai/?utm_source=github_pages&amp;utm_medium=docs">企业级防幻觉 AI 指南</a>
       <a class="chip" href="https://spacebit.cn/solutions/unmanned-space-iot/?utm_source=github_pages&amp;utm_medium=docs">24h 无人自助空间 IoT</a>
       <a class="chip" href="https://gist.github.com/bobobo2026/1181ee5ea27c43b636dbc7c84e245922">Gist: OCPP + Range OTA Blueprint ↗</a>

@@ -53,7 +53,7 @@ python3 tools/tool_use_rbac_guard.py --demo
 ## 18-Point Production Hardware, Constrained OTA & Fail-Safe AI Checklist
 
 Interactive self-scoring edition:
-- **English**: [spacebit.cn/en/guides/hardware-ota-protocol-checklist/](https://spacebit.cn/en/guides/hardware-ota-protocol-checklist/?utm_source=github&utm_medium=oss)
+- **English**: [space-bit.com/guides/hardware-ota-protocol-checklist/](https://space-bit.com/guides/hardware-ota-protocol-checklist/?utm_source=github&utm_medium=oss)
 - **中文在线自检**: [spacebit.cn/guides/hardware-ota-protocol-checklist/](https://spacebit.cn/guides/hardware-ota-protocol-checklist/?utm_source=github&utm_medium=oss)
 
 | Category | Checks Before Factory Sign-Off |
@@ -71,17 +71,17 @@ Interactive self-scoring edition:
 
 Deep-dive case architectures and bilingual specs (also available as clean Markdown mirrors & [`llms.txt`](https://spacebit.cn/llms.txt)):
 
-- **60GHz mmWave Radar Smart Study Lamp** (Camera-free 6-state focus engine + MQTTs): [EN](https://spacebit.cn/en/solutions/radar-smart-lamp/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/solutions/radar-smart-lamp/?utm_source=github&utm_medium=oss)
-- **Global EV Charger Stack** (OCPP 1.6 + BLE dual control + Constrained OTA + Single-binary Go): [EN](https://spacebit.cn/en/solutions/ocpp-ev-charger/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/solutions/ocpp-ev-charger/?utm_source=github&utm_medium=oss)
-- **Industrial 8–24S Lithium AI-BMS Cloud** (Hex/CRC16 + Live-DB AI Diagnostics + Hardware Fail-Safe): [EN](https://spacebit.cn/en/solutions/industrial-ai-bms/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/solutions/industrial-ai-bms/?utm_source=github&utm_medium=oss)
-- **Rail & Industrial Edge AI Vision** (Jetson Orin NX + YOLOv8 + 10fps Line-Scan + RS485 + 400Hz IMU): [EN](https://spacebit.cn/en/solutions/edge-ai-vision-inspection/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/solutions/edge-ai-vision-inspection/?utm_source=github&utm_medium=oss)
-- **UK Smart Drink Vending SaaS** (30s Hashed QR + Stripe + Atomic Zero-Double-Vend): [EN](https://spacebit.cn/en/solutions/smart-vending-saas/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/solutions/smart-vending-saas/?utm_source=github&utm_medium=oss)
-- **24/7 Unmanned Venue IoT Orchestration** (Locks, 4-Ch Breakers, HVAC & TTS Voice): [EN](https://spacebit.cn/en/solutions/unmanned-space-iot/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/solutions/unmanned-space-iot/?utm_source=github&utm_medium=oss)
-- **Grounded Enterprise AI Engineering Guide**: [EN](https://spacebit.cn/en/guides/grounded-enterprise-ai/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/guides/grounded-enterprise-ai/?utm_source=github&utm_medium=oss)
-- **Vertical AI Search Agent Architecture (Go Matcher + Vector + SQL Truth + Shadow Eval)**: [EN](https://spacebit.cn/en/guides/vertical-ai-search-agent-architecture/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/guides/vertical-ai-search-agent-architecture/?utm_source=github&utm_medium=oss)
-- **Multimodal VLM Table OCR & Distributable Agent Skills**: [EN](https://spacebit.cn/en/guides/multimodal-vlm-table-ocr-workflow/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/guides/multimodal-vlm-table-ocr-workflow/?utm_source=github&utm_medium=oss)
-- **2026 POC vs MVP Scope & 100% Source IP Ownership Guide**: [EN](https://spacebit.cn/en/guides/aiot-ai-poc-mvp-cost-timeline-guide/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/guides/aiot-ai-poc-mvp-cost-timeline-guide/?utm_source=github&utm_medium=oss)
-- **UK / EU / US / AU Global Hardware & SaaS Compliance Launch Guide**: [EN](https://spacebit.cn/en/guides/global-hardware-saas-compliance-launch/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/guides/global-hardware-saas-compliance-launch/?utm_source=github&utm_medium=oss)
+- **60GHz mmWave Radar Smart Study Lamp** (Camera-free 6-state focus engine + MQTTs): [EN](https://space-bit.com/solutions/radar-smart-lamp/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/solutions/radar-smart-lamp/?utm_source=github&utm_medium=oss)
+- **Global EV Charger Stack** (OCPP 1.6 + BLE dual control + Constrained OTA + Single-binary Go): [EN](https://space-bit.com/solutions/ocpp-ev-charger/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/solutions/ocpp-ev-charger/?utm_source=github&utm_medium=oss)
+- **Industrial 8–24S Lithium AI-BMS Cloud** (Hex/CRC16 + Live-DB AI Diagnostics + Hardware Fail-Safe): [EN](https://space-bit.com/solutions/industrial-ai-bms/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/solutions/industrial-ai-bms/?utm_source=github&utm_medium=oss)
+- **Rail & Industrial Edge AI Vision** (Jetson Orin NX + YOLOv8 + 10fps Line-Scan + RS485 + 400Hz IMU): [EN](https://space-bit.com/solutions/edge-ai-vision-inspection/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/solutions/edge-ai-vision-inspection/?utm_source=github&utm_medium=oss)
+- **UK Smart Drink Vending SaaS** (30s Hashed QR + Stripe + Atomic Zero-Double-Vend): [EN](https://space-bit.com/solutions/smart-vending-saas/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/solutions/smart-vending-saas/?utm_source=github&utm_medium=oss)
+- **24/7 Unmanned Venue IoT Orchestration** (Locks, 4-Ch Breakers, HVAC & TTS Voice): [EN](https://space-bit.com/solutions/unmanned-space-iot/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/solutions/unmanned-space-iot/?utm_source=github&utm_medium=oss)
+- **Grounded Enterprise AI Engineering Guide**: [EN](https://space-bit.com/guides/grounded-enterprise-ai/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/guides/grounded-enterprise-ai/?utm_source=github&utm_medium=oss)
+- **Vertical AI Search Agent Architecture (Go Matcher + Vector + SQL Truth + Shadow Eval)**: [EN](https://space-bit.com/guides/vertical-ai-search-agent-architecture/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/guides/vertical-ai-search-agent-architecture/?utm_source=github&utm_medium=oss)
+- **Multimodal VLM Table OCR & Distributable Agent Skills**: [EN](https://space-bit.com/guides/multimodal-vlm-table-ocr-workflow/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/guides/multimodal-vlm-table-ocr-workflow/?utm_source=github&utm_medium=oss)
+- **2026 POC vs MVP Scope & 100% Source IP Ownership Guide**: [EN](https://space-bit.com/guides/aiot-ai-poc-mvp-cost-timeline-guide/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/guides/aiot-ai-poc-mvp-cost-timeline-guide/?utm_source=github&utm_medium=oss)
+- **UK / EU / US / AU Global Hardware & SaaS Compliance Launch Guide**: [EN](https://space-bit.com/guides/global-hardware-saas-compliance-launch/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/guides/global-hardware-saas-compliance-launch/?utm_source=github&utm_medium=oss)
 
 ### Companion Public Gist Blueprints
 - [OCPP 1.6J + Garage BLE & Short-Signed HTTP Range OTA Blueprint](https://gist.github.com/bobobo2026/1181ee5ea27c43b636dbc7c84e245922)
@@ -92,4 +92,4 @@ Deep-dive case architectures and bilingual specs (also available as clean Markdo
 
 ## About Spacebit
 
-[Spacebit (上海空格位科技有限公司)](https://spacebit.cn/en/?utm_source=github&utm_medium=oss) helps hardware and enterprise teams ship embedded-to-cloud AIoT platforms and auditable, grounded AI systems — starting with a **2–3 week Lean Hardware POC** and scaling to full commercial MVPs with **100% source code & cloud account handover**.
+[Spacebit (上海空格位科技有限公司)](https://space-bit.com/?utm_source=github&utm_medium=oss) helps hardware and enterprise teams ship embedded-to-cloud AIoT platforms and auditable, grounded AI systems — starting with a **2–3 week Lean Hardware POC** and scaling to full commercial MVPs with **100% source code & cloud account handover**.
