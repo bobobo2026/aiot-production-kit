@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Multi-Gen 142/154/164-Byte Hex + CRC16-Modbus BMS Frame Debugger | Spacebit AIoT Production Kit</title>
+  <meta name="description" content="Ring-buffer streaming parser recovering misaligned, sticky, and mixed-generation 142/154/164-byte lithium BMS cellular frames with CRC16-Modbus verification.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <link rel="canonical" href="https://bobobo2026.github.io/aiot-production-kit/crc16-bms-parser/">
+  <link rel="alternate" type="text/markdown" href="../llms.txt">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://spacebit.cn/#organization", "name": "Spacebit (上海空格位科技有限公司)", "url": "https://spacebit.cn/", "sameAs": ["https://spacebit.cn/", "https://github.com/bobobo2026/aiot-production-kit", "https://bobobo2026.github.io/aiot-production-kit/"]}, {"@type": "TechArticle", "@id": "https://bobobo2026.github.io/aiot-production-kit/crc16-bms-parser/#article", "headline": "Multi-Gen 142/154/164-Byte Hex + CRC16-Modbus BMS Frame Debugger", "description": "Ring-buffer streaming parser recovering misaligned, sticky, and mixed-generation 142/154/164-byte lithium BMS cellular frames with CRC16-Modbus verification.", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "author": {"@id": "https://spacebit.cn/#organization"}, "publisher": {"@id": "https://spacebit.cn/#organization"}, "mainEntityOfPage": "https://bobobo2026.github.io/aiot-production-kit/crc16-bms-parser/"}]}</script>
+  <style>
+    :root{--bg:#09090B;--card:#11131A;--line:#27272A;--ink:#FAFAFA;--muted:#A1A1AA;--em:#10B981;--eml:#6EE7B7}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Inter","PingFang SC","Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+    a{color:var(--eml);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+    header{border-bottom:1px solid var(--line);padding:15px 0;background:rgba(9,9,11,.92);position:sticky;top:0;backdrop-filter:blur(8px)}
+    .nav{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+    .brand{font:800 14px/1 ui-monospace,monospace;color:#fff;display:flex;align-items:center;gap:8px}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--em)}
+    .links{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;font-weight:600}
+    .hero{padding:44px 0 32px;border-bottom:1px solid var(--line)}
+    .crumbs{font:600 12px ui-monospace,monospace;color:var(--muted);margin-bottom:12px}
+    .pill{display:inline-block;font:700 11px ui-monospace,monospace;color:var(--eml);background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);padding:4px 10px;border-radius:999px;margin-bottom:14px}
+    h1{font-size:clamp(26px,3.8vw,40px);line-height:1.15;font-weight:800;letter-spacing:-.025em;margin-bottom:12px}
+    .sub{color:var(--muted);font-size:15px;margin-bottom:20px}
+    .tldr{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--em);border-radius:8px;padding:18px 20px}
+    .tldr b{color:var(--eml);font:700 12px ui-monospace,monospace;display:block;margin-bottom:8px}
+    .tldr ul{padding-left:18px;font-size:13.5px;color:#D4D4D8;display:grid;gap:6px}
+    section{padding:36px 0;border-bottom:1px solid var(--line)}
+    h2{font-size:20px;font-weight:800;margin-bottom:14px}
+    pre{background:#050608;border:1px solid var(--line);border-radius:8px;padding:14px;overflow-x:auto;font:500 12.5px/1.55 ui-monospace,monospace;color:#D1FAE5}
+    .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+    table{width:100%;border-collapse:collapse;font-size:13px;min-width:600px;text-align:left}
+    th{background:#181B24;color:#fff;padding:11px 14px;font:700 11.5px ui-monospace,monospace}
+    td{padding:11px 14px;border-top:1px solid var(--line);color:#D4D4D8}
+    td:first-child{font-weight:700;color:var(--eml)}
+    .chips{display:flex;flex-wrap:wrap;gap:9px}
+    .chip{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 13px;font-size:13px;font-weight:600}
+    footer{padding:26px 0 40px;color:var(--muted);font-size:12.5px}
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../"><span class="dot"></span>AIoT PRODUCTION KIT · v1.1.0</a>
+    <div class="links">
+      <a href="../">← All 4 Tools &amp; Matrix</a>
+      <a href="https://spacebit.cn/en/?utm_source=github_pages&utm_medium=docs&utm_campaign=aiot_kit_v1_1">Spacebit Global (EN)</a>
+      <a href="https://spacebit.cn/?utm_source=github_pages&utm_medium=docs&utm_campaign=aiot_kit_v1_1">中文官网</a>
+      <a href="https://github.com/bobobo2026/aiot-production-kit">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <div class="crumbs"><a href="../">aiot-production-kit</a> / <span>crc16-bms-parser</span></div>
+    <span class="pill">PYTHON STDLIB · INDUSTRIAL BMS TELEMETRY</span>
+    <h1>Multi-Gen 142 / 154 / 164-Byte CRC16-Modbus Frame Debugger</h1>
+    <p class="sub">Extracts clean per-cell voltage/temperature telemetry from sticky TCP/serial packets across heterogeneous BMS firmware generations.</p>
+    <div class="tldr">
+      <b>TL;DR ENGINEERING FACTS</b>
+      <ul><li>Ring-Buffer Re-Synchronization: Hunts binary headers across concatenated or fragmented LTE Cat-1 / RS485 payloads without dropping valid tail frames.</li><li>Multi-Generation Length Dispatch: Decodes 142-byte, 154-byte, and 164-byte ASCII Hex BMS generations concurrently in one fleet collector.</li><li>Mandatory CRC16-Modbus Verification: Rejects bit-flipped frames cleanly while emitting structured frame offsets for automated diagnostics.</li></ul>
+    </div>
+  </div>
+  <section>
+    <h2>Run &amp; Test Locally (Zero External Dependencies)</h2>
+    <pre>python3 -m unittest discover -s tools -p &quot;test_*.py&quot;
+python3 tools/crc16_frame_debugger.py --demo</pre>
+  </section>
+  <section>
+    <h2>Field Failure Mode vs. Spacebit Reference Fix</h2>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Field Failure Mode</th><th>Why Naïve Implementations Break</th><th>Production Guardrail</th></tr></thead>
+      <tbody><tr><td>Field batch upgrade mixes frame lengths</td><td>Hardcoded fixed-size struct unpack panics</td><td>Dynamic length table (`142 / 154 / 164B`) dispatch</td></tr><tr><td>Sticky cellular TCP reads glue 2 frames</td><td>Naive split drops second telemetry packet</td><td>Sliding header sync ring buffer</td></tr><tr><td>Weak signal flips cell voltage byte</td><td>Bogus 4.9V spike triggers alert storm</td><td>Strict CRC16-Modbus verification before DB insert</td></tr></tbody>
+    </table></div>
+  </section>
+  <section>
+    <h2>Full-Stack Architecture Guides &amp; Source Modules</h2>
+    <div class="chips"><a class="chip" href="https://spacebit.cn/en/solutions/industrial-ai-bms/?utm_source=github_pages&amp;utm_medium=docs&amp;utm_campaign=aiot_kit_v1_1">Industrial 8–24S Lithium AI-BMS Architecture (EN) →</a><a class="chip" href="https://spacebit.cn/solutions/industrial-ai-bms/?utm_source=github_pages&amp;utm_medium=docs&amp;utm_campaign=aiot_kit_v1_1">工业锂电 AI-BMS 全栈方案 (中文) →</a><a class="chip" href="https://spacebit.cn/en/guides/grounded-enterprise-ai/?utm_source=github_pages&amp;utm_medium=docs&amp;utm_campaign=aiot_kit_v1_1">Grounded Enterprise AI Guide →</a><a class="chip" href="https://github.com/bobobo2026/aiot-production-kit/blob/main/tools/crc16_frame_debugger.py">Source: tools/crc16_frame_debugger.py ↗</a></div>
+  </section>
+</main>
+<footer class="wrap">
+  <p>Maintained by Shanghai Spacebit Technology Co., Ltd. (<a href="https://spacebit.cn/?utm_source=github_pages&utm_medium=docs&utm_campaign=aiot_kit_v1_1">https://spacebit.cn/</a>) · Independent of UK space robotics company spacebit.com · Contact: zhangze1029@gmail.com | WeChat: zzx_ing</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Constrained MCU HTTP Range OTA Server (Go &lt;=48B Short-Signed URLs) | Spacebit AIoT Production Kit</title>
+  <meta name="description" content="How to prevent silent OTA truncation on low-RAM MCUs: fixed &lt;=48-byte signed URLs, HTTP 206 Range chunking, per-chunk CRC32, and staged 1%-&gt;100% canary halts.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <link rel="canonical" href="https://bobobo2026.github.io/aiot-production-kit/constrained-ota/">
+  <link rel="alternate" type="text/markdown" href="../llms.txt">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://spacebit.cn/#organization", "name": "Spacebit (上海空格位科技有限公司)", "url": "https://spacebit.cn/", "sameAs": ["https://spacebit.cn/", "https://github.com/bobobo2026/aiot-production-kit", "https://bobobo2026.github.io/aiot-production-kit/"]}, {"@type": "TechArticle", "@id": "https://bobobo2026.github.io/aiot-production-kit/constrained-ota/#article", "headline": "Constrained MCU HTTP Range OTA Server (Go <=48B Short-Signed URLs)", "description": "How to prevent silent OTA truncation on low-RAM MCUs: fixed <=48-byte signed URLs, HTTP 206 Range chunking, per-chunk CRC32, and staged 1%->100% canary halts.", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "author": {"@id": "https://spacebit.cn/#organization"}, "publisher": {"@id": "https://spacebit.cn/#organization"}, "mainEntityOfPage": "https://bobobo2026.github.io/aiot-production-kit/constrained-ota/"}]}</script>
+  <style>
+    :root{--bg:#09090B;--card:#11131A;--line:#27272A;--ink:#FAFAFA;--muted:#A1A1AA;--em:#10B981;--eml:#6EE7B7}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Inter","PingFang SC","Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+    a{color:var(--eml);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+    header{border-bottom:1px solid var(--line);padding:15px 0;background:rgba(9,9,11,.92);position:sticky;top:0;backdrop-filter:blur(8px)}
+    .nav{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+    .brand{font:800 14px/1 ui-monospace,monospace;color:#fff;display:flex;align-items:center;gap:8px}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--em)}
+    .links{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;font-weight:600}
+    .hero{padding:44px 0 32px;border-bottom:1px solid var(--line)}
+    .crumbs{font:600 12px ui-monospace,monospace;color:var(--muted);margin-bottom:12px}
+    .pill{display:inline-block;font:700 11px ui-monospace,monospace;color:var(--eml);background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);padding:4px 10px;border-radius:999px;margin-bottom:14px}
+    h1{font-size:clamp(26px,3.8vw,40px);line-height:1.15;font-weight:800;letter-spacing:-.025em;margin-bottom:12px}
+    .sub{color:var(--muted);font-size:15px;margin-bottom:20px}
+    .tldr{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--em);border-radius:8px;padding:18px 20px}
+    .tldr b{color:var(--eml);font:700 12px ui-monospace,monospace;display:block;margin-bottom:8px}
+    .tldr ul{padding-left:18px;font-size:13.5px;color:#D4D4D8;display:grid;gap:6px}
+    section{padding:36px 0;border-bottom:1px solid var(--line)}
+    h2{font-size:20px;font-weight:800;margin-bottom:14px}
+    pre{background:#050608;border:1px solid var(--line);border-radius:8px;padding:14px;overflow-x:auto;font:500 12.5px/1.55 ui-monospace,monospace;color:#D1FAE5}
+    .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+    table{width:100%;border-collapse:collapse;font-size:13px;min-width:600px;text-align:left}
+    th{background:#181B24;color:#fff;padding:11px 14px;font:700 11.5px ui-monospace,monospace}
+    td{padding:11px 14px;border-top:1px solid var(--line);color:#D4D4D8}
+    td:first-child{font-weight:700;color:var(--eml)}
+    .chips{display:flex;flex-wrap:wrap;gap:9px}
+    .chip{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 13px;font-size:13px;font-weight:600}
+    footer{padding:26px 0 40px;color:var(--muted);font-size:12.5px}
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../"><span class="dot"></span>AIoT PRODUCTION KIT · v1.1.0</a>
+    <div class="links">
+      <a href="../">← All 4 Tools &amp; Matrix</a>
+      <a href="https://spacebit.cn/en/?utm_source=github_pages&utm_medium=docs&utm_campaign=aiot_kit_v1_1">Spacebit Global (EN)</a>
+      <a href="https://spacebit.cn/?utm_source=github_pages&utm_medium=docs&utm_campaign=aiot_kit_v1_1">中文官网</a>
+      <a href="https://github.com/bobobo2026/aiot-production-kit">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <div class="crumbs"><a href="../">aiot-production-kit</a> / <span>constrained-ota</span></div>
+    <span class="pill">GO 1.21+ · CONSTRAINED OTA REFERENCE</span>
+    <h1>Constrained MCU HTTP Range OTA &amp; Short-Signed URL Server</h1>
+    <p class="sub">Eliminates the #1 EV charger and AIoT field bricking failure: S3/OSS presigned URLs exceeding 96–128 byte embedded MCU buffers.</p>
+    <div class="tldr">
+      <b>TL;DR ENGINEERING FACTS</b>
+      <ul><li>Fixed &lt;= 48-Byte Short-Signed Paths: Issues `/f/&lt;id&gt;?e=&lt;unix&gt;&amp;s=&lt;12hex&gt;` tokens that fit cleanly inside AT-command and OCPP UpdateFirmware buffers.</li><li>Resumable HTTP 206 Range Chunks: Serves 4 KB chunks with per-chunk `X-Chunk-CRC32` and full-image `X-Firmware-SHA256` verification.</li><li>Canary Bucketing &amp; Instant Kill Fuse: Deterministic hash rollouts (`1% -&gt; 10% -&gt; 50% -&gt; 100%`) halt immediately if field rollback spikes.</li></ul>
+    </div>
+  </div>
+  <section>
+    <h2>Run &amp; Test Locally (Zero External Dependencies)</h2>
+    <pre>go test ./...
+go run ./cmd/constrained-ota-server -dir ./firmware -secret &quot;replace-me&quot; -canary 100
+curl -s &quot;http://127.0.0.1:8090/manifest?id=ev204&amp;device=charger-001&quot;
+curl -i -H &quot;Range: bytes=0-4095&quot; &quot;http://127.0.0.1:8090/f/ev204?e=...&amp;s=...&quot;</pre>
+  </section>
+  <section>
+    <h2>Field Failure Mode vs. Spacebit Reference Fix</h2>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Field Failure Mode</th><th>Why Naïve Implementations Break</th><th>Production Guardrail</th></tr></thead>
+      <tbody><tr><td>OTA fails despite HTTP 200</td><td>300B+ presigned cloud URL truncated by MCU buffer</td><td>Fixed &lt;= 48B HMAC short-signed endpoint</td></tr><tr><td>Cellular connection drops at 72%</td><td>RAM too small to cache full .bin image</td><td>HTTP Range (206) 4 KB chunked fetch + CRC32</td></tr><tr><td>Bad firmware rollout hits fleet</td><td>All units pulled unverified image at once</td><td>Canary bucket gate (1%-&gt;100%) + instant halt</td></tr></tbody>
+    </table></div>
+  </section>
+  <section>
+    <h2>Full-Stack Architecture Guides &amp; Source Modules</h2>
+    <div class="chips"><a class="chip" href="https://spacebit.cn/en/solutions/ocpp-ev-charger/?utm_source=github_pages&amp;utm_medium=docs&amp;utm_campaign=aiot_kit_v1_1">OCPP 1.6 + BLE EV Charger Architecture (EN) →</a><a class="chip" href="https://spacebit.cn/solutions/ocpp-ev-charger/?utm_source=github_pages&amp;utm_medium=docs&amp;utm_campaign=aiot_kit_v1_1">海外新能源智能充电桩方案 (中文) →</a><a class="chip" href="https://spacebit.cn/en/guides/hardware-ota-protocol-checklist/?utm_source=github_pages&amp;utm_medium=docs&amp;utm_campaign=aiot_kit_v1_1">18-Pt Hardware &amp; OTA Field Checklist →</a><a class="chip" href="https://github.com/bobobo2026/aiot-production-kit/blob/main/cmd/constrained-ota-server/main.go">Source: cmd/constrained-ota-server/main.go ↗</a></div>
+  </section>
+</main>
+<footer class="wrap">
+  <p>Maintained by Shanghai Spacebit Technology Co., Ltd. (<a href="https://spacebit.cn/?utm_source=github_pages&utm_medium=docs&utm_campaign=aiot_kit_v1_1">https://spacebit.cn/</a>) · Independent of UK space robotics company spacebit.com · Contact: zhangze1029@gmail.com | WeChat: zzx_ing</p>
+</footer>
+</body>
+</html>

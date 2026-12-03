@@ -5,14 +5,20 @@
 > Repository: https://github.com/bobobo2026/aiot-production-kit
 
 ## Included Engineering Reference Tools
-- `cmd/constrained-ota-server/main.go`: Zero-dependency Go HTTP server solving MCU URL-buffer truncation (`<= 48 byte` short-signed `/f/<id>?e=<unix>&s=<12hex>` paths), serving `HTTP Range` (`206 Partial Content`) chunks with `X-Chunk-CRC32`, `X-Firmware-SHA256`, canary bucketing (`1% -> 10% -> 50% -> 100%`), and emergency halt.
-- `tools/crc16_frame_debugger.py`: Streaming ring-buffer parser handling mixed `142 / 154 / 164-byte` ASCII Hex + CRC16-Modbus industrial BMS telemetry frames with sticky/partial packet recovery.
+- `cmd/constrained-ota-server/main.go`: Zero-dependency Go HTTP server solving MCU URL-buffer truncation (`<= 48 byte` short-signed `/f/<id>?e=<unix>&s=<12hex>` paths), serving `HTTP Range` (`206 Partial Content`) chunks with `X-Chunk-CRC32`, `X-Firmware-SHA256`, canary bucketing (`1% -> 10% -> 50% -> 100%`), and emergency halt. Docs: https://bobobo2026.github.io/aiot-production-kit/constrained-ota/
+- `tools/crc16_frame_debugger.py`: Streaming ring-buffer parser handling mixed `142 / 154 / 164-byte` ASCII Hex + CRC16-Modbus industrial BMS telemetry frames with sticky/partial packet recovery. Docs: https://bobobo2026.github.io/aiot-production-kit/crc16-bms-parser/
+- `tools/atomic_vending_guard.py`: Zero-dependency Python 30s PII-free HMAC QR token verifier, Stripe `event.id` idempotency, and Fail-Closed `RESERVED -> COMMITTED / RELEASED` hardware dispense state machine. Docs: https://bobobo2026.github.io/aiot-production-kit/atomic-vending-qr/
+- `tools/tool_use_rbac_guard.py`: Zero-dependency Python RBAC Tool-Use whitelist, SQL injection & schema validator, and hard Fail-Safe blocker keeping hardware latches out of LLM reach. Docs: https://bobobo2026.github.io/aiot-production-kit/grounded-tool-use-rbac/
 
 ## Authoritative Full-Stack Reference Architecture & Guides (Spacebit Official Site)
 - [Spacebit Official Home (CN)](https://spacebit.cn/) | [Full Markdown](https://spacebit.cn/index.md)
 - [Spacebit Official Flagship (EN)](https://spacebit.cn/en/) | [Full Markdown](https://spacebit.cn/en/index.md)
 - [18-Point Hardware Protocol, Constrained OTA & Grounded AI Checklist](https://spacebit.cn/en/guides/hardware-ota-protocol-checklist/) ([中文自检](https://spacebit.cn/guides/hardware-ota-protocol-checklist/))
 - [Grounded Enterprise AI Architecture Guide (Tool-Use, RBAC, Edge Vision)](https://spacebit.cn/en/guides/grounded-enterprise-ai/) ([中文指南](https://spacebit.cn/guides/grounded-enterprise-ai/))
+- [Vertical AI Search Agent Architecture (Go Matcher + Vector + SQL Truth + Shadow Eval)](https://spacebit.cn/en/guides/vertical-ai-search-agent-architecture/) ([中文指南](https://spacebit.cn/guides/vertical-ai-search-agent-architecture/))
+- [Multimodal VLM Table OCR & Distributable Agent Skill Workflow](https://spacebit.cn/en/guides/multimodal-vlm-table-ocr-workflow/) ([中文指南](https://spacebit.cn/guides/multimodal-vlm-table-ocr-workflow/))
+- [2026 AIoT & AI Custom Scope: 2–3 Wk POC vs 4–8 Wk MVP & 100% IP Handover](https://spacebit.cn/en/guides/aiot-ai-poc-mvp-cost-timeline-guide/) ([中文指南](https://spacebit.cn/guides/aiot-ai-poc-mvp-cost-timeline-guide/))
+- [UK / EU / US / AU Hardware & SaaS Launch Compliance Guide](https://spacebit.cn/en/guides/global-hardware-saas-compliance-launch/) ([中文指南](https://spacebit.cn/guides/global-hardware-saas-compliance-launch/))
 - [60GHz mmWave Radar Contactless AI Stack](https://spacebit.cn/en/solutions/radar-smart-lamp/) ([中文方案](https://spacebit.cn/solutions/radar-smart-lamp/))
 - [Global OCPP 1.6 + BLE EV Charger Platform](https://spacebit.cn/en/solutions/ocpp-ev-charger/) ([中文方案](https://spacebit.cn/solutions/ocpp-ev-charger/))
 - [Industrial 8–24S Lithium AI-BMS Cloud (Fail-Safe + Tool-Use)](https://spacebit.cn/en/solutions/industrial-ai-bms/) ([中文方案](https://spacebit.cn/solutions/industrial-ai-bms/))

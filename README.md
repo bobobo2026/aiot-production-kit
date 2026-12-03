@@ -11,16 +11,18 @@
 
 ---
 
-## What's Inside
+## What's Inside (`v1.1.0`)
 
-1. **`cmd/constrained-ota-server`** *(Zero-dependency Go single-binary OTA server)*
+1. **`cmd/constrained-ota-server`** *(Zero-dependency Go single-binary OTA server)* — [`Docs ↗`](https://bobobo2026.github.io/aiot-production-kit/constrained-ota/)
    - Fixes the real-world bug where standard 500-byte cloud presigned URLs overflow tiny embedded MCU buffers and fail mid-OTA.
-   - Issues fixed-length short-signed paths (`<= 48 bytes`: `/f/<id>?e=<unix>&s=<12hex>`).
-   - Serves `HTTP Range` (`206 Partial Content`) chunks with per-chunk `X-Chunk-CRC32` + whole-image `X-Firmware-SHA256`.
-   - Includes deterministic canary bucketing (`1% -> 10% -> 50% -> 100%`) and an emergency halt fuse.
-2. **`tools/crc16_frame_debugger.py`** *(Zero-dependency Python CLI & parser)*
+   - Issues fixed-length short-signed paths (`<= 48 bytes`: `/f/<id>?e=<unix>&s=<12hex>`), serves `HTTP Range` (`206 Partial Content`) with `X-Chunk-CRC32` + `X-Firmware-SHA256`, and enforces `1% -> 10% -> 50% -> 100%` canary halts.
+2. **`tools/crc16_frame_debugger.py`** *(Zero-dependency Python CLI & parser)* — [`Docs ↗`](https://bobobo2026.github.io/aiot-production-kit/crc16-bms-parser/)
    - Parses noisy, sticky, or fragmented serial/cellular telemetry streams mixing multiple firmware frame lengths (`142 / 154 / 164 bytes` ASCII Hex + CRC16-Modbus) without losing framing alignment.
-3. **The 18-Point Production AIoT Checklist (EN + CN)** *(below, plus interactive online self-audit)*
+3. **`tools/atomic_vending_guard.py`** *(Zero-dependency Python 30s QR + Fail-Closed Dispense Guard)* — [`Docs ↗`](https://bobobo2026.github.io/aiot-production-kit/atomic-vending-qr/)
+   - Enforces PII-free 30-second single-use HMAC QR tokens, Stripe `event.id` idempotency, and `RESERVED -> COMMITTED / RELEASED` Fail-Closed locks to eliminate double-vending and screenshot fraud.
+4. **`tools/tool_use_rbac_guard.py`** *(Zero-dependency Python RBAC Tool-Use & Fail-Safe Guard)* — [`Docs ↗`](https://bobobo2026.github.io/aiot-production-kit/grounded-tool-use-rbac/)
+   - Binds LLM Tool-Use calls to caller RBAC whitelists and strict argument schemas while permanently blocking hardware Fail-Safe threshold overrides (`overwrite_ovp_threshold`, `raw_sql_mutation`, etc.).
+5. **The 18-Point Production AIoT Checklist (EN + CN)** *(below, plus interactive online self-audit)*
 
 ---
 
@@ -38,10 +40,12 @@ Fetch a short-signed manifest and download a 4KB `Range` chunk:
 curl -s "http://127.0.0.1:8090/manifest?id=ev204&device=charger-001"
 ```
 
-### 2. Debug Multi-Gen Sticky Hex + CRC16 Frames (Python)
+### 2. Debug Framing, Atomic Vending & RBAC Tool-Use Safety (Python)
 ```bash
-python3 -m unittest discover -s tools
+python3 -m unittest discover -s tools -p "test_*.py" -v
 python3 tools/crc16_frame_debugger.py --demo
+python3 tools/atomic_vending_guard.py --demo
+python3 tools/tool_use_rbac_guard.py --demo
 ```
 
 ---
@@ -74,6 +78,15 @@ Deep-dive case architectures and bilingual specs (also available as clean Markdo
 - **UK Smart Drink Vending SaaS** (30s Hashed QR + Stripe + Atomic Zero-Double-Vend): [EN](https://spacebit.cn/en/solutions/smart-vending-saas/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/solutions/smart-vending-saas/?utm_source=github&utm_medium=oss)
 - **24/7 Unmanned Venue IoT Orchestration** (Locks, 4-Ch Breakers, HVAC & TTS Voice): [EN](https://spacebit.cn/en/solutions/unmanned-space-iot/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/solutions/unmanned-space-iot/?utm_source=github&utm_medium=oss)
 - **Grounded Enterprise AI Engineering Guide**: [EN](https://spacebit.cn/en/guides/grounded-enterprise-ai/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/guides/grounded-enterprise-ai/?utm_source=github&utm_medium=oss)
+- **Vertical AI Search Agent Architecture (Go Matcher + Vector + SQL Truth + Shadow Eval)**: [EN](https://spacebit.cn/en/guides/vertical-ai-search-agent-architecture/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/guides/vertical-ai-search-agent-architecture/?utm_source=github&utm_medium=oss)
+- **Multimodal VLM Table OCR & Distributable Agent Skills**: [EN](https://spacebit.cn/en/guides/multimodal-vlm-table-ocr-workflow/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/guides/multimodal-vlm-table-ocr-workflow/?utm_source=github&utm_medium=oss)
+- **2026 POC vs MVP Scope & 100% Source IP Ownership Guide**: [EN](https://spacebit.cn/en/guides/aiot-ai-poc-mvp-cost-timeline-guide/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/guides/aiot-ai-poc-mvp-cost-timeline-guide/?utm_source=github&utm_medium=oss)
+- **UK / EU / US / AU Global Hardware & SaaS Compliance Launch Guide**: [EN](https://spacebit.cn/en/guides/global-hardware-saas-compliance-launch/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/guides/global-hardware-saas-compliance-launch/?utm_source=github&utm_medium=oss)
+
+### Companion Public Gist Blueprints
+- [OCPP 1.6J + Garage BLE & Short-Signed HTTP Range OTA Blueprint](https://gist.github.com/bobobo2026/1181ee5ea27c43b636dbc7c84e245922)
+- [GigE Vision (MTU 9000) + RS485 + 400Hz IMU + Jetson YOLOv8 Sync Spec](https://gist.github.com/bobobo2026/4bbba82cd03f8235b496948890175f99)
+- [Zero-Hallucination Go+Vector+SQL AI Search, RBAC Tool-Use & VLM OCR](https://gist.github.com/bobobo2026/e05263482eea2131f653cc8be77ec2cd)
 
 ---
 

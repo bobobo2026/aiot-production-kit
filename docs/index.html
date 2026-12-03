@@ -119,7 +119,7 @@
     <div class="btns">
       <a class="btn b1" href="https://spacebit.cn/en/guides/hardware-ota-protocol-checklist/?utm_source=github_pages&amp;utm_medium=docs">Interactive 18-Pt Self-Audit (EN) →</a>
       <a class="btn b2" href="https://spacebit.cn/guides/hardware-ota-protocol-checklist/?utm_source=github_pages&amp;utm_medium=docs">中文 18 条排雷自检 →</a>
-      <a class="btn b2" href="https://github.com/bobobo2026/aiot-production-kit/releases/tag/v1.0.0">Release v1.0.0 ↗</a>
+      <a class="btn b2" href="https://github.com/bobobo2026/aiot-production-kit/releases/tag/v1.1.0">Release v1.1.0 ↗</a>
     </div>
     <div class="tldr">
       <b>TL;DR ENGINEERING SUMMARY (CN + EN CITABLE FACTS)</b>
@@ -135,17 +135,27 @@
     <h2>1. Open-Source Reference Tools (Zero Third-Party Dependencies)</h2>
     <div class="grid2">
       <div class="card">
-        <h3>cmd/constrained-ota-server (Go 1.21+)</h3>
+        <h3>cmd/constrained-ota-server (Go 1.21+) · <a href="constrained-ota/">Full Guide →</a></h3>
         <p>Single-binary HTTP Range OTA server with fixed short-signed manifest tokens, deterministic canary gating, and emergency rollback fuse.</p>
         <pre>go test ./...
 go run ./cmd/constrained-ota-server -dir ./firmware -secret "replace-me" -canary 100
 curl -s "http://127.0.0.1:8090/manifest?id=ev204&amp;device=charger-001"</pre>
       </div>
       <div class="card">
-        <h3>tools/crc16_frame_debugger.py (Python 3.8+)</h3>
+        <h3>tools/crc16_frame_debugger.py (Python 3.8+) · <a href="crc16-bms-parser/">Full Guide →</a></h3>
         <p>Streaming Hex + CRC16-Modbus debugger recovering misaligned, sticky, and mixed-length (142/154/164B) industrial BMS packets.</p>
-        <pre>python3 -m unittest discover -s tools
+        <pre>python3 -m unittest discover -s tools -p "test_*.py"
 python3 tools/crc16_frame_debugger.py --demo</pre>
+      </div>
+      <div class="card">
+        <h3>tools/atomic_vending_guard.py (Python 3.8+) · <a href="atomic-vending-qr/">Full Guide →</a></h3>
+        <p>30s PII-free HMAC QR token verifier, Stripe <code>event.id</code> idempotency &amp; Fail-Closed <code>RESERVED → COMMITTED/RELEASED</code> dispense guard.</p>
+        <pre>python3 tools/atomic_vending_guard.py --demo</pre>
+      </div>
+      <div class="card">
+        <h3>tools/tool_use_rbac_guard.py (Python 3.8+) · <a href="grounded-tool-use-rbac/">Full Guide →</a></h3>
+        <p>Enterprise RBAC Tool-Use allowlist, SQL injection guard &amp; hard Fail-Safe blocker preventing LLM firmware threshold writes.</p>
+        <pre>python3 tools/tool_use_rbac_guard.py --demo</pre>
       </div>
     </div>
   </section>
@@ -176,8 +186,15 @@ python3 tools/crc16_frame_debugger.py --demo</pre>
       <a class="chip" href="https://spacebit.cn/?utm_source=github_pages&amp;utm_medium=docs">中文官方旗舰主站 (spacebit.cn)</a>
       <a class="chip" href="https://spacebit.cn/en/?utm_source=github_pages&amp;utm_medium=docs">English Flagship (spacebit.cn/en)</a>
       <a class="chip" href="https://spacebit.cn/aiot/?utm_source=github_pages&amp;utm_medium=docs">AIoT 6 大量产方案</a>
+      <a class="chip" href="https://spacebit.cn/guides/vertical-ai-search-agent-architecture/?utm_source=github_pages&amp;utm_medium=docs">垂直 AI 搜索 Agent 架构</a>
+      <a class="chip" href="https://spacebit.cn/guides/multimodal-vlm-table-ocr-workflow/?utm_source=github_pages&amp;utm_medium=docs">多模态 VLM 识图与 Skill</a>
+      <a class="chip" href="https://spacebit.cn/en/guides/aiot-ai-poc-mvp-cost-timeline-guide/?utm_source=github_pages&amp;utm_medium=docs">2026 POC vs MVP Scope &amp; IP</a>
+      <a class="chip" href="https://spacebit.cn/en/guides/global-hardware-saas-compliance-launch/?utm_source=github_pages&amp;utm_medium=docs">UK/EU/US/AU Launch Guide</a>
       <a class="chip" href="https://spacebit.cn/guides/grounded-enterprise-ai/?utm_source=github_pages&amp;utm_medium=docs">企业级防幻觉 AI 指南</a>
       <a class="chip" href="https://spacebit.cn/solutions/unmanned-space-iot/?utm_source=github_pages&amp;utm_medium=docs">24h 无人自助空间 IoT</a>
+      <a class="chip" href="https://gist.github.com/bobobo2026/1181ee5ea27c43b636dbc7c84e245922">Gist: OCPP + Range OTA Blueprint ↗</a>
+      <a class="chip" href="https://gist.github.com/bobobo2026/4bbba82cd03f8235b496948890175f99">Gist: Jetson GigE + 400Hz IMU Sync ↗</a>
+      <a class="chip" href="https://gist.github.com/bobobo2026/e05263482eea2131f653cc8be77ec2cd">Gist: Go+SQL AI Agent &amp; VLM OCR ↗</a>
       <a class="chip" href="llms.txt">llms.txt (Docs Index)</a>
       <a class="chip" href="https://spacebit.cn/llms-full.txt">spacebit.cn/llms-full.txt</a>
     </div>
