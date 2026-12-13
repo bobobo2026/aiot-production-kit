@@ -67,6 +67,16 @@ Interactive self-scoring edition:
 
 ---
 
+## Free Interactive Engineering Calculators (Zero-Login Web Tools)
+
+Zero-login, client-side engineering calculators calibrated against our shipped AIoT & Enterprise AI production platforms (full static formula breakdowns & Markdown mirrors included):
+
+- **Private Agent & RAG GPU / VRAM / TCO Estimator** (Corpus GB, peak QPS, 4K–32K KV-cache, On-Prem vs VPC vs Hybrid API, VLM OCR overhead): [EN](https://space-bit.com/tools/rag-cost-estimator/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/tools/rag-cost-estimator/?utm_source=github&utm_medium=oss)
+- **60GHz mmWave Radar vs PIR / Camera Privacy & Mass-Production BOM Selector** (1K / 10K / 100K+ BOM, radome `λ/2` thickness, EVT/DVT/PVT & SRRC/FCC/CE gates): [EN](https://space-bit.com/tools/mmwave-vs-vision-selector/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/tools/mmwave-vs-vision-selector/?utm_source=github&utm_medium=oss)
+- **All Free Engineering Tools Hub**: [EN](https://space-bit.com/tools/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/tools/?utm_source=github&utm_medium=oss)
+
+---
+
 ## Reference Production Architectures (Spacebit)
 
 Deep-dive case architectures and bilingual specs (also available as clean Markdown mirrors & [`llms.txt`](https://spacebit.cn/llms.txt)):
