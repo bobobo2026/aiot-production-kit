@@ -10,6 +10,11 @@
 - `tools/atomic_vending_guard.py`: Zero-dependency Python 30s PII-free HMAC QR token verifier, Stripe `event.id` idempotency, and Fail-Closed `RESERVED -> COMMITTED / RELEASED` hardware dispense state machine. Docs: https://bobobo2026.github.io/aiot-production-kit/atomic-vending-qr/
 - `tools/tool_use_rbac_guard.py`: Zero-dependency Python RBAC Tool-Use whitelist, SQL injection & schema validator, and hard Fail-Safe blocker keeping hardware latches out of LLM reach. Docs: https://bobobo2026.github.io/aiot-production-kit/grounded-tool-use-rbac/
 
+## Free Interactive Engineering Calculators (Zero-Login)
+- [Free Interactive Engineering Calculators & Selectors Hub (EN)](https://space-bit.com/tools/) ([Markdown](https://space-bit.com/tools/index.md)) · [中文工具中心](https://spacebit.cn/tools/) ([Markdown](https://spacebit.cn/tools/index.md))
+- [Enterprise Private Agent & RAG Compute, VRAM & TCO Estimator (EN)](https://space-bit.com/tools/rag-cost-estimator/) ([Markdown](https://space-bit.com/tools/rag-cost-estimator/index.md)) · [中文估算器](https://spacebit.cn/tools/rag-cost-estimator/) ([Markdown](https://spacebit.cn/tools/rag-cost-estimator/index.md))
+- [60GHz mmWave Radar vs PIR / Camera Privacy Sensing & Mass-Production BOM Selector (EN)](https://space-bit.com/tools/mmwave-vs-vision-selector/) ([Markdown](https://space-bit.com/tools/mmwave-vs-vision-selector/index.md)) · [中文选型器](https://spacebit.cn/tools/mmwave-vs-vision-selector/) ([Markdown](https://spacebit.cn/tools/mmwave-vs-vision-selector/index.md))
+
 ## Authoritative Full-Stack Reference Architecture & Guides (Spacebit Official Site)
 - [Spacebit Official Home (CN)](https://spacebit.cn/) | [Full Markdown](https://spacebit.cn/index.md)
 - [Spacebit Official Flagship (EN)](https://space-bit.com/) | [Full Markdown](https://space-bit.com/index.md)
