@@ -91,12 +91,17 @@ Deep-dive case architectures and bilingual specs (also available as clean Markdo
 - **Vertical AI Search Agent Architecture (Go Matcher + Vector + SQL Truth + Shadow Eval)**: [EN](https://space-bit.com/guides/vertical-ai-search-agent-architecture/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/guides/vertical-ai-search-agent-architecture/?utm_source=github&utm_medium=oss)
 - **Multimodal VLM Table OCR & Distributable Agent Skills**: [EN](https://space-bit.com/guides/multimodal-vlm-table-ocr-workflow/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/guides/multimodal-vlm-table-ocr-workflow/?utm_source=github&utm_medium=oss)
 - **2026 POC vs MVP Scope & 100% Source IP Ownership Guide**: [EN](https://space-bit.com/guides/aiot-ai-poc-mvp-cost-timeline-guide/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/guides/aiot-ai-poc-mvp-cost-timeline-guide/?utm_source=github&utm_medium=oss)
+- **2026 Private Enterprise Agent & RAG Cost, GPU Sizing & Delivery Boundaries**: [EN](https://space-bit.com/guides/private-rag-agent-gpu-sizing-cost-delivery-timeline/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/guides/private-rag-agent-gpu-sizing-cost-delivery-timeline/?utm_source=github&utm_medium=oss)
+- **60GHz mmWave Radar ODM Cost: EVT to MP BOM, MOQ & RF Certification**: [EN](https://space-bit.com/guides/60ghz-mmwave-radar-odm-evt-pvt-bom-moq-certification-cost/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/guides/60ghz-mmwave-radar-odm-evt-pvt-bom-moq-certification-cost/?utm_source=github&utm_medium=oss)
+- **B2B Bilingual AI SEO & GEO Deliverables Checklist & ROI Benchmark**: [EN](https://space-bit.com/guides/b2b-bilingual-ai-seo-geo-deliverables-checklist-roi-benchmark/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/guides/b2b-bilingual-ai-seo-geo-deliverables-checklist-roi-benchmark/?utm_source=github&utm_medium=oss)
 - **UK / EU / US / AU Global Hardware & SaaS Compliance Launch Guide**: [EN](https://space-bit.com/guides/global-hardware-saas-compliance-launch/?utm_source=github&utm_medium=oss) · [中文](https://spacebit.cn/guides/global-hardware-saas-compliance-launch/?utm_source=github&utm_medium=oss)
 
 ### Companion Public Gist Blueprints
 - [OCPP 1.6J + Garage BLE & Short-Signed HTTP Range OTA Blueprint](https://gist.github.com/bobobo2026/1181ee5ea27c43b636dbc7c84e245922)
 - [GigE Vision (MTU 9000) + RS485 + 400Hz IMU + Jetson YOLOv8 Sync Spec](https://gist.github.com/bobobo2026/4bbba82cd03f8235b496948890175f99)
 - [Zero-Hallucination Go+Vector+SQL AI Search, RBAC Tool-Use & VLM OCR](https://gist.github.com/bobobo2026/e05263482eea2131f653cc8be77ec2cd)
+- [Sizing Private Enterprise RAG GPUs Beyond Weights: KV-Cache Math, Pre-Retrieval RBAC & 36-Month TCO](https://gist.github.com/bobobo2026/1762c5b10ced98a2d538110ece9b6cb1)
+- [60GHz mmWave Radar vs. PIR & Edge Vision: Half-Wave Radome Physics, 1K-100K BOM & EVT-to-PVT Gates](https://gist.github.com/bobobo2026/18d15839640d2e7c9402c73f8b0b5690)
 
 ---
 
