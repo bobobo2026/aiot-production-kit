@@ -77,6 +77,25 @@ Zero-login, client-side engineering calculators calibrated against our shipped A
 
 ---
 
+## Engineering Knowledge Base — Batch-1 Architecture & Troubleshooting Index (10/10)
+
+Production-grounded bilingual engineering breakdowns (with static HTML benchmark tables, deterministic formulas, and synced `index.md` mirrors):
+
+| Track | Topic & Key Engineering Takeaways | English Guide | 中文指南 |
+| :--- | :--- | :--- | :--- |
+| **RAG / Agent** | **Private RAG Cost, GPU Sizing & Delivery Boundaries** (`4090D / L20 48GB / H20 96GB`, 36m TCO, POC→MVP) | [EN ↗](https://space-bit.com/guides/private-rag-agent-gpu-sizing-cost-delivery-timeline/?utm_source=github&utm_medium=oss) | [中文 ↗](https://spacebit.cn/guides/private-rag-agent-gpu-sizing-cost-delivery-timeline/?utm_source=github&utm_medium=oss) |
+| **RAG / Agent** | **Pre-Retrieval RBAC & Vector ACL Filtering** (Fixing 41% post-filter empty recalls via Postgres RLS + Qdrant Bitmasks) | [EN ↗](https://space-bit.com/guides/rag-pre-retrieval-rbac-acl-filtering/?utm_source=github&utm_medium=oss) | [中文 ↗](https://spacebit.cn/guides/rag-pre-retrieval-rbac-acl-filtering/?utm_source=github&utm_medium=oss) |
+| **RAG / Agent** | **vLLM PagedAttention 32K KV-Cache OOM Tuning** (`gpu_memory_utilization=0.90`, FP8 KV, L20 vs H20 concurrency) | [EN ↗](https://space-bit.com/guides/vllm-pagedattention-kv-cache-oom-tuning/?utm_source=github&utm_medium=oss) | [中文 ↗](https://spacebit.cn/guides/vllm-pagedattention-kv-cache-oom-tuning/?utm_source=github&utm_medium=oss) |
+| **RAG / Agent** | **ERP Read-Only SQL Sandbox & AST Whitelist** (`sqlglot` AST checks, write-CTE defense, `LIMIT 200` + HITL) | [EN ↗](https://space-bit.com/guides/erp-agent-readonly-sql-sandbox-guard/?utm_source=github&utm_medium=oss) | [中文 ↗](https://spacebit.cn/guides/erp-agent-readonly-sql-sandbox-guard/?utm_source=github&utm_medium=oss) |
+| **60GHz AIoT** | **60GHz Radar ODM Cost: EVT to MP BOM, MOQ & RF Certs** (`1K–100K+` BOM, SRRC/FCC 15.255/CE RED) | [EN ↗](https://space-bit.com/guides/60ghz-mmwave-radar-odm-evt-pvt-bom-moq-certification-cost/?utm_source=github&utm_medium=oss) | [中文 ↗](https://spacebit.cn/guides/60ghz-mmwave-radar-odm-evt-pvt-bom-moq-certification-cost/?utm_source=github&utm_medium=oss) |
+| **60GHz AIoT** | **60GHz Radome Material, `λ/2` Wall Thickness & Paint Loss** (`d = m·c/(2·f0·√εr)`, avoiding 8–15 dB carbon-black loss) | [EN ↗](https://space-bit.com/guides/60ghz-radome-pc-abs-thickness-paint-loss/?utm_source=github&utm_medium=oss) | [中文 ↗](https://spacebit.cn/guides/60ghz-radome-pc-abs-thickness-paint-loss/?utm_source=github&utm_medium=oss) |
+| **60GHz AIoT** | **60GHz Radar Fan, Curtain & Steam False-Trigger Filtering** (MTI Static Clutter Map + 6-state hysteresis `<0.5%` false alarms) | [EN ↗](https://space-bit.com/guides/60ghz-radar-fan-curtain-steam-clutter-filter/?utm_source=github&utm_medium=oss) | [中文 ↗](https://spacebit.cn/guides/60ghz-radar-fan-curtain-steam-clutter-filter/?utm_source=github&utm_medium=oss) |
+| **SEO / GEO** | **B2B Bilingual AI SEO & GEO 18-Deliverable Checklist & ROI** (Zero-retainer compiler, CF AI Search & 7d telemetry) | [EN ↗](https://space-bit.com/guides/b2b-bilingual-ai-seo-geo-deliverables-checklist-roi-benchmark/?utm_source=github&utm_medium=oss) | [中文 ↗](https://spacebit.cn/guides/b2b-bilingual-ai-seo-geo-deliverables-checklist-roi-benchmark/?utm_source=github&utm_medium=oss) |
+| **SEO / GEO** | **Dual-Domain SEO Split (`.cn` vs `.com`), Hreflang & 1-Hop 301s** (`email_off`, root-absolute URLs, cookieless beacons) | [EN ↗](https://space-bit.com/guides/dual-domain-cn-global-hreflang-301-split/?utm_source=github&utm_medium=oss) | [中文 ↗](https://spacebit.cn/guides/dual-domain-cn-global-hreflang-301-split/?utm_source=github&utm_medium=oss) |
+| **SEO / GEO** | **`llms.txt`, 1:1 `index.md` Mirrors & Edge Markdown Telemetry** (65%–78% token savings + `PIT-045` `no-store` header guard) | [EN ↗](https://space-bit.com/guides/llms-txt-index-md-ai-crawler-telemetry/?utm_source=github&utm_medium=oss) | [中文 ↗](https://spacebit.cn/guides/llms-txt-index-md-ai-crawler-telemetry/?utm_source=github&utm_medium=oss) |
+
+---
+
 ## Reference Production Architectures (Spacebit)
 
 Deep-dive case architectures and bilingual specs (also available as clean Markdown mirrors & [`llms.txt`](https://spacebit.cn/llms.txt)):
