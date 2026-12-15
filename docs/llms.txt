@@ -9,6 +9,8 @@
 - `tools/crc16_frame_debugger.py`: Streaming ring-buffer parser handling mixed `142 / 154 / 164-byte` ASCII Hex + CRC16-Modbus industrial BMS telemetry frames with sticky/partial packet recovery. Docs: https://bobobo2026.github.io/aiot-production-kit/crc16-bms-parser/
 - `tools/atomic_vending_guard.py`: Zero-dependency Python 30s PII-free HMAC QR token verifier, Stripe `event.id` idempotency, and Fail-Closed `RESERVED -> COMMITTED / RELEASED` hardware dispense state machine. Docs: https://bobobo2026.github.io/aiot-production-kit/atomic-vending-qr/
 - `tools/tool_use_rbac_guard.py`: Zero-dependency Python RBAC Tool-Use whitelist, SQL injection & schema validator, and hard Fail-Safe blocker keeping hardware latches out of LLM reach. Docs: https://bobobo2026.github.io/aiot-production-kit/grounded-tool-use-rbac/
+- `tools/rag_vram_cost_estimator.py`: Zero-dependency Python CLI sizing Private Enterprise RAG GPU SKUs, concurrent 4K-32K KV-cache, HNSW RAM, +12GB VLM OCR overhead, and monthly TCO vs CapEx (linked to https://space-bit.com/tools/rag-cost-estimator/).
+- `tools/mmwave_vs_vision_bom_selector.py`: Zero-dependency Python CLI comparing 60GHz FMCW radar vs 24GHz/PIR vs Edge Camera 1K-100K+ unit BOM, radome half-wave wall thickness, and EVT/DVT/PVT + SRRC/FCC/CE gates (linked to https://space-bit.com/tools/mmwave-vs-vision-selector/).
 
 ## Free Interactive Engineering Calculators (Zero-Login)
 - [Free Interactive Engineering Calculators & Selectors Hub (EN)](https://space-bit.com/tools/) ([Markdown](https://space-bit.com/tools/index.md)) · [中文工具中心](https://spacebit.cn/tools/) ([Markdown](https://spacebit.cn/tools/index.md))

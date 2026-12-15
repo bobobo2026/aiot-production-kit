@@ -22,7 +22,11 @@
    - Enforces PII-free 30-second single-use HMAC QR tokens, Stripe `event.id` idempotency, and `RESERVED -> COMMITTED / RELEASED` Fail-Closed locks to eliminate double-vending and screenshot fraud.
 4. **`tools/tool_use_rbac_guard.py`** *(Zero-dependency Python RBAC Tool-Use & Fail-Safe Guard)* — [`Docs ↗`](https://bobobo2026.github.io/aiot-production-kit/grounded-tool-use-rbac/)
    - Binds LLM Tool-Use calls to caller RBAC whitelists and strict argument schemas while permanently blocking hardware Fail-Safe threshold overrides (`overwrite_ovp_threshold`, `raw_sql_mutation`, etc.).
-5. **The 18-Point Production AIoT Checklist (EN + CN)** *(below, plus interactive online self-audit)*
+5. **`tools/rag_vram_cost_estimator.py`** *(Zero-dependency Private RAG GPU/VRAM/TCO CLI)* — [`Web Version ↗`](https://space-bit.com/tools/rag-cost-estimator/?utm_source=github&utm_medium=oss)
+   - Sizes production private RAG GPU SKUs (`4090D / L20 48GB / H20 96GB`), concurrent `4K-32K` KV-cache, HNSW RAM, `+12 GB` VLM table OCR overhead, and monthly TCO vs. CapEx while printing pre-filled browser calculator URLs.
+6. **`tools/mmwave_vs_vision_bom_selector.py`** *(Zero-dependency 60GHz mmWave Radar vs PIR/Camera BOM CLI)* — [`Web Version ↗`](https://space-bit.com/tools/mmwave-vs-vision-selector/?utm_source=github&utm_medium=oss)
+   - Compares `60GHz FMCW` vs `24GHz+PIR` vs `Edge AI Camera` unit BOMs across `1K / 10K / 100K+` volumes, computes radome half-wavelength wall thickness (`d = m*c/(2*f0*sqrt(er))`), and outputs scenario EVT/DVT/PVT + SRRC/FCC 15.255/CE RED gates.
+7. **The 18-Point Production AIoT Checklist (EN + CN)** *(below, plus interactive online self-audit)*
 
 ---
 
@@ -47,6 +51,18 @@ python3 tools/crc16_frame_debugger.py --demo
 python3 tools/atomic_vending_guard.py --demo
 python3 tools/tool_use_rbac_guard.py --demo
 ```
+
+### 3. Size Private RAG VRAM/TCO & 60GHz Radar BOMs in the Terminal (Zero Dependencies)
+```bash
+# Private Enterprise Agent & RAG GPU / VRAM / TCO Estimator
+python3 tools/rag_vram_cost_estimator.py --demo
+python3 tools/rag_vram_cost_estimator.py --corpus-gb 50 --qps 3 --context 16k --model 32b --vlm-ocr
+
+# 60GHz mmWave Radar vs PIR / Edge Camera BOM & Radome Physics Selector
+python3 tools/mmwave_vs_vision_bom_selector.py --demo
+python3 tools/mmwave_vs_vision_bom_selector.py --scene study_lamp --privacy zero_optical --volume 10k --depth posture_zone
+```
+Each CLI prints your exact sizing/BOM numbers, a pre-parameterized link to the interactive browser calculators ([RAG Cost Estimator](https://space-bit.com/tools/rag-cost-estimator/?utm_source=github&utm_medium=oss) · [60GHz BOM Selector](https://space-bit.com/tools/mmwave-vs-vision-selector/?utm_source=github&utm_medium=oss)), and direct 48h architecture diagnostic contacts.
 
 ---
 
